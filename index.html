@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>Weather App</h1>
+            <p class="subtitle">Get real-time weather information</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search for a city..." 
+                        class="search-input"
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn" class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M14 14L19 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="suggestions" id="suggestions"></div>
+            </div>
+
+            <!-- Current Weather -->
+            <section class="weather-section">
+                <div class="weather-card">
+                    <div class="weather-header">
+                        <div class="location-info">
+                            <h2 id="cityName" class="city">Loading...</h2>
+                            <p id="date" class="date"></p>
+                        </div>
+                        <div class="weather-icon-container">
+                            <img id="weatherIcon" src="" alt="Weather" class="weather-icon-large">
+                        </div>
+                    </div>
+
+                    <div class="temperature-section">
+                        <div class="main-temp">
+                            <span id="temperature" class="temp-value">--</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <p id="weatherDescription" class="weather-description">--</p>
+                    </div>
+
+                    <div class="feels-like">
+                        <p>Feels like <span id="feelsLike">--</span>°C</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weather Details Grid -->
+            <section class="details-section">
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 1V3M12 21V23M23 12H21M3 12H1M20.485 3.515L18.798 5.202M5.202 18.798L3.515 20.485M20.485 20.485L18.798 18.798M5.202 5.202L3.515 3.515M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>UV Index</span>
+                    </div>
+                    <p id="uvIndex" class="detail-value">--</p>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>Humidity</span>
+                    </div>
+                    <p id="humidity" class="detail-value">--%</p>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 11L12 14L23 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M20 4H10C5.58172 4 2 7.58172 2 12C2 16.4183 5.58172 20 10 20H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Wind Speed</span>
+                    </div>
+                    <p id="windSpeed" class="detail-value">-- m/s</p>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.58 20 4 16.42 4 12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12C20 16.42 16.42 20 12 20ZM12.5 7H11V13L16.2 16.2L17 15L12.5 12.5V7Z" fill="currentColor"/>
+                        </svg>
+                        <span>Pressure</span>
+                    </div>
+                    <p id="pressure" class="detail-value">-- hPa</p>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.58 20 4 16.42 4 12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12C20 16.42 16.42 20 12 20ZM14.5 9H10V14H14.5V9Z" fill="currentColor"/>
+                        </svg>
+                        <span>Visibility</span>
+                    </div>
+                    <p id="visibility" class="detail-value">-- km</p>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M11 2H13V12H11V2ZM18.5 8H15.5V18H18.5V8ZM5.5 11H2.5V21H5.5V11Z" fill="currentColor"/>
+                        </svg>
+                        <span>Cloudiness</span>
+                    </div>
+                    <p id="clouds" class="detail-value">--%</p>
+                </div>
+            </section>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
